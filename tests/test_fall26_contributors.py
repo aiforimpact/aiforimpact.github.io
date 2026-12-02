@@ -14,7 +14,7 @@ EXPECTED = {
     'Shubham Dubey', 'Jordan Louie', 'Navid Aghasadeghi', 'Rula Awad',
     'Hakan Sonmez', 'Taleb Alashkar', 'Dillon Johnson', 'David Stanley',
     'Jagrati Rathi', 'Abby Damodaran', 'Muhammad Bilal', 'Samuel Oh',
-    'Michelle Winters', 'Xian Ke', 'Andrew Mead', 'Mana',
+    'Michelle Winters', 'Xian Ke', 'Andrew Mead', 'Mana Dhillon',
 }
 
 
