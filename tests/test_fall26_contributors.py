@@ -15,7 +15,7 @@ EXPECTED = {
     'Hakan Sonmez', 'Taleb Alashkar', 'Dillon Johnson', 'David Stanley',
     'Jagrati Rathi', 'Abby Damodaran', 'Muhammad Bilal', 'Samuel Oh',
     'Michelle Winters', 'Xian Ke', 'Andrew Mead', 'Mana Dhillon',
-    'Mark Weber', 'Suzanne Morrison',
+    'Mark Weber', 'Yan Si',
 }
 
 
@@ -72,12 +72,26 @@ class Fall26ContributorsTests(unittest.TestCase):
         self.assertEqual(len(self.people.names), 41)
         self.assertEqual(self.people.cards, 41)
         self.assertEqual(self.people.roles.count('Mentor'), 37)
-        self.assertEqual(self.people.roles.count('Course Support'), 1)
-        self.assertEqual(self.people.roles.count('Guest Speaker'), 2)
+        self.assertEqual(self.people.roles.count('Course Support'), 0)
+        self.assertEqual(self.people.roles.count('Guest Speaker'), 3)
         self.assertEqual(self.people.roles.count('Mentor & Guest Speaker'), 1)
         for staff in ('Ramesh Raskar', 'Nikolay Vyahhi', 'Maria Gorskikh',
                       'Gabe Montague', 'Pradyumna Chari', 'Frido Haugg', 'John Werner'):
             self.assertNotIn(staff, self.people.names)
+
+    def test_suzanne_is_course_team_and_yan_is_guest_speaker(self):
+        team = self.source.split('>Course Team</h2>', 1)[1].split('id="mentors-and-speakers"', 1)[0]
+        self.assertEqual(team.count('<h3>Suzanne Morrison</h3>'), 1)
+        self.assertNotIn('Suzanne Morrison', self.section)
+        self.assertIn('assets/img/speakers/fall26/Suzanne_Morrison.jpg', team)
+        self.assertIn('MIT Media Lab administration and program development', team)
+        self.assertEqual(self.source.count('alt="Suzanne Morrison"'), 1)
+        yan = re.search(r'<article class="studio-contributor-card">(?:(?!</article>).)*?<h4><a href="https://www.linkedin.com/in/yan-si-b525741b2/"[^>]*>Yan Si</a></h4>(?:(?!</article>).)*?</article>', self.section, re.S)
+        if yan is None:
+            self.fail('Yan Si guest-speaker card missing')
+        self.assertIn('>Guest Speaker</p>', yan.group())
+        self.assertIn('assets/img/speakers/fall26/Yan_Si.jpg', yan.group())
+        self.assertIn('PhD student, Computing and Data Sciences, Boston University', yan.group())
 
     def test_public_profiles_only_no_private_contact_or_booking_data(self):
         self.assertNotRegex(self.section, r'[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}')
