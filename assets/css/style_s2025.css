@@ -2564,6 +2564,110 @@ Secondary Speakers Section
   color: #722334;
 }
 
+/* Fall 2026 mentors and guest speakers share one portrait grid. */
+.fall26-page #mentors-and-speakers {
+  scroll-margin-top: 96px;
+}
+
+.fall26-page .studio-contributors-intro {
+  color: #4c5056;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin: 0 auto 28px;
+  max-width: 900px;
+  text-align: center;
+}
+
+.fall26-page .studio-contributors-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.fall26-page .studio-contributor-card {
+  background: #fff;
+  border: 1px solid #dedbd4;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(31, 35, 40, 0.045);
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.fall26-page .studio-contributor-portrait {
+  background: #f2efe9;
+  border: 1px solid #dedbd4;
+  border-radius: 50%;
+  height: 96px;
+  margin: 0 auto 16px;
+  overflow: hidden;
+  position: relative;
+  width: 96px;
+}
+
+.fall26-page #speakers.studio-team-section .studio-contributor-portrait img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* Frame Bilal from his published on-stage speaker photograph. */
+.fall26-page #speakers.studio-team-section .studio-contributor-portrait-bilal img {
+  height: 384px;
+  left: -425px;
+  max-width: none;
+  position: absolute;
+  top: -130px;
+  width: 640px;
+}
+
+.fall26-page #speakers .studio-contributor-card h4 {
+  color: #722334;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 7px;
+}
+
+.fall26-page .studio-contributor-card h4 a {
+  color: #722334;
+}
+
+.fall26-page .studio-contributor-card h4 a:hover {
+  text-decoration: underline;
+}
+
+.fall26-page .studio-contributor-card h4 a:focus-visible {
+  outline: 2px solid #722334;
+  outline-offset: 4px;
+}
+
+.fall26-page #speakers .studio-contributor-card p {
+  color: #555a61;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.fall26-page #speakers .studio-contributor-card .studio-contributor-role {
+  color: #444;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+@media (max-width: 991px) {
+  .fall26-page .studio-contributors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575px) {
+  .fall26-page .studio-contributors-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .fall26-page .studio-background-section [data-aos-delay] > p {
   color: #4c5056!important;
   line-height: 1.65;
