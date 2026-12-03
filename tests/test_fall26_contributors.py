@@ -15,6 +15,7 @@ EXPECTED = {
     'Hakan Sonmez', 'Taleb Alashkar', 'Dillon Johnson', 'David Stanley',
     'Jagrati Rathi', 'Abby Damodaran', 'Muhammad Bilal', 'Samuel Oh',
     'Michelle Winters', 'Xian Ke', 'Andrew Mead', 'Mana Dhillon',
+    'Mark Weber', 'Suzanne Morrison',
 }
 
 
@@ -68,9 +69,10 @@ class Fall26ContributorsTests(unittest.TestCase):
 
     def test_complete_deduplicated_roster(self):
         self.assertEqual(set(self.people.names), EXPECTED)
-        self.assertEqual(len(self.people.names), 39)
-        self.assertEqual(self.people.cards, 39)
-        self.assertEqual(self.people.roles.count('Mentor'), 36)
+        self.assertEqual(len(self.people.names), 41)
+        self.assertEqual(self.people.cards, 41)
+        self.assertEqual(self.people.roles.count('Mentor'), 37)
+        self.assertEqual(self.people.roles.count('Course Support'), 1)
         self.assertEqual(self.people.roles.count('Guest Speaker'), 2)
         self.assertEqual(self.people.roles.count('Mentor & Guest Speaker'), 1)
         for staff in ('Ramesh Raskar', 'Nikolay Vyahhi', 'Maria Gorskikh',
@@ -103,7 +105,7 @@ class Fall26ContributorsTests(unittest.TestCase):
         self.assertEqual(self.people.grids, 1)
         self.assertNotIn('studio-contributors-heading', self.section)
         self.assertEqual(self.people.names, sorted(EXPECTED, key=str.casefold))
-        self.assertEqual(len(self.people.images), 39)
+        self.assertEqual(len(self.people.images), 41)
         self.assertEqual([image['alt'] for image in self.people.images], self.people.names)
         for image in self.people.images:
             self.assertTrue(image['src'].startswith('assets/img/speakers/'))

@@ -114,6 +114,12 @@
     "note": "Public professional profile portrait."
   },
   {
+    "name": "Mark Weber",
+    "image": "assets/img/speakers/Mark_Weber.jpg",
+    "source": "https://www.markrweber.com/mit-ibm-watson-ai-lab",
+    "note": "Reused existing site portrait; expertise from personal biography."
+  },
+  {
     "name": "Mats Terwiesch",
     "image": "assets/img/speakers/fall26/Mats_Terwiesch.jpg",
     "source": "https://www.linkedin.com/in/mats-terwiesch/",
@@ -190,6 +196,12 @@
     "image": "assets/img/speakers/fall26/Shubham_Dubey.jpg",
     "source": "https://www.linkedin.com/in/dubshubham/",
     "note": "Public professional profile portrait."
+  },
+  {
+    "name": "Suzanne Morrison",
+    "image": "assets/img/speakers/fall26/Suzanne_Morrison.jpg",
+    "source": "https://www.linkedin.com/in/suzanne-morrison-18a2572/",
+    "note": "Public professional profile portrait. Media Lab administrator; listed as Course Support."
   },
   {
     "name": "Taleb Alashkar",
