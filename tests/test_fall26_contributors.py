@@ -25,6 +25,8 @@ class Contributors(HTMLParser):
         self.roles = []
         self.links = []
         self.cards = 0
+        self.images = []
+        self.grids = 0
         self.heading = False
         self.role = False
         self.feed(source)
@@ -33,6 +35,10 @@ class Contributors(HTMLParser):
         attrs = dict(attrs)
         if tag == 'article' and attrs.get('class') == 'studio-contributor-card':
             self.cards += 1
+        if tag == 'img':
+            self.images.append(attrs)
+        if tag == 'div' and attrs.get('class') == 'studio-contributors-grid':
+            self.grids += 1
         if tag == 'h4':
             self.heading = True
         if tag == 'p' and attrs.get('class') == 'studio-contributor-role':
@@ -84,7 +90,7 @@ class Fall26ContributorsTests(unittest.TestCase):
         self.assertNotIn('\u2014', self.section)
 
     def test_local_assets_and_responsive_scoped_styles(self):
-        self.assertIn('style_s2025.css?v=20261202-mentors', self.source)
+        self.assertIn('style_s2025.css?v=20261202-portraits', self.source)
         css = (ROOT / 'assets/css/style_s2025.css').read_text()
         self.assertIn('.fall26-page .studio-contributors-grid', css)
         self.assertIn('grid-template-columns: repeat(3, minmax(0, 1fr))', css)
@@ -92,6 +98,18 @@ class Fall26ContributorsTests(unittest.TestCase):
         self.assertIn('.studio-contributor-card h4 a:focus-visible', css)
         for asset in re.findall(r'(?:src|href)="(assets/[^"?]+)', self.source):
             self.assertTrue((ROOT / asset).exists(), asset)
+
+    def test_every_contributor_has_a_local_photo_in_one_alphabetical_grid(self):
+        self.assertEqual(self.people.grids, 1)
+        self.assertNotIn('studio-contributors-heading', self.section)
+        self.assertEqual(self.people.names, sorted(EXPECTED, key=str.casefold))
+        self.assertEqual(len(self.people.images), 39)
+        self.assertEqual([image['alt'] for image in self.people.images], self.people.names)
+        for image in self.people.images:
+            self.assertTrue(image['src'].startswith('assets/img/speakers/'))
+            self.assertGreater((ROOT / image['src']).stat().st_size, 1000)
+            self.assertEqual(image['loading'], 'lazy')
+            self.assertEqual((image['width'], image['height']), ('96', '96'))
 
 
 if __name__ == '__main__':

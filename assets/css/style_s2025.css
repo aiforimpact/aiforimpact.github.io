@@ -2564,20 +2564,17 @@ Secondary Speakers Section
   color: #722334;
 }
 
-/* Fall 2026 contributors: text cards keep every supplied mentor visible. */
+/* Fall 2026 mentors and guest speakers share one portrait grid. */
+.fall26-page #mentors-and-speakers {
+  scroll-margin-top: 96px;
+}
+
 .fall26-page .studio-contributors-intro {
   color: #4c5056;
   font-size: 1.05rem;
   line-height: 1.65;
   margin: 0 auto 28px;
   max-width: 900px;
-  text-align: center;
-}
-
-.fall26-page #speakers .studio-contributors-heading {
-  color: #444;
-  font-size: 1.25rem;
-  margin: 28px 0 18px;
   text-align: center;
 }
 
@@ -2592,7 +2589,36 @@ Secondary Speakers Section
   border: 1px solid #dedbd4;
   border-radius: 10px;
   box-shadow: 0 6px 18px rgba(31, 35, 40, 0.045);
-  padding: 20px;
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.fall26-page .studio-contributor-portrait {
+  background: #f2efe9;
+  border: 1px solid #dedbd4;
+  border-radius: 50%;
+  height: 96px;
+  margin: 0 auto 16px;
+  overflow: hidden;
+  position: relative;
+  width: 96px;
+}
+
+.fall26-page #speakers.studio-team-section .studio-contributor-portrait img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* Frame Bilal from his published on-stage speaker photograph. */
+.fall26-page #speakers.studio-team-section .studio-contributor-portrait-bilal img {
+  height: 384px;
+  left: -425px;
+  max-width: none;
+  position: absolute;
+  top: -130px;
+  width: 640px;
 }
 
 .fall26-page #speakers .studio-contributor-card h4 {
