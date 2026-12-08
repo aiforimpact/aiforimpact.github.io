@@ -5,6 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfAITZkiQE--t7hHN9d2XzLwZrGyDJy0zrLsUDTYHz-ZHQ_1A/viewform'
+STEP_2_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdvlsqXGj_7ldsrav6uWnSzOJlBXa5v4NCUNeGq__WYUeZEPg/viewform'
 
 class Page(HTMLParser):
     def __init__(self, text):
@@ -50,11 +51,17 @@ class Spring27Tests(unittest.TestCase):
         text = ' '.join(page.words)
         self.assertIn('AI Studio | Spring 2027', source)
         self.assertIn('Step 1', text)
-        self.assertEqual([href for href in page.hrefs if 'docs.google.com/forms/' in href], [FORM])
+        self.assertEqual([href for href in page.hrefs if 'docs.google.com/forms/' in href], [FORM, STEP_2_FORM])
         self.assertNotIn('Applications are not open yet', text)
         self.assertNotIn('1FAIpQLSda4gTkdJINbIhc_TLhQaGgtHSQwxC6pqAB6o55_FvcUc74dQ', source)
         self.assertIn('Step 2', text)
-        self.assertIn('Complete Step 2 when it is released in December', text)
+        self.assertIn('Step 2: NANDA Town Assessment', text)
+        self.assertNotIn('when it is released', text)
+        step_2 = re.search(r'<a\b[^>]*href="' + re.escape(STEP_2_FORM) + r'"[^>]*>(.*?)</a>', source)
+        if step_2 is None:
+            self.fail('Step 2 must link to the Spring 2027 responder form')
+        self.assertIn('target="_blank"', step_2.group())
+        self.assertIn('rel="noopener noreferrer"', step_2.group())
         for old in ['qD21EGUYxMnqYsN39', '1jFbnDjcxVRTKdza8', 'qecxvq7s', '/courses/40577', '1SyC6Yrxqn9DHvM7BHzRvkugPSR8811S6dczXJ754pf0']:
             self.assertNotIn(old, source)
         for date in ['September', 'August', 'November 19', 'December 3', 'December 10']:
