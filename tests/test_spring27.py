@@ -33,6 +33,21 @@ class Spring27Tests(unittest.TestCase):
         self.assertIn('Explore Fall 2026', index)
         self.assertIn('Fall 2026 applications are closed', index)
 
+    def test_admissions_encourages_step_1_now_and_step_2_later(self):
+        source = (ROOT / 'spring27.html').read_text()
+        section = re.search(r'<section id="admissions"[\s\S]*?</section>', source)
+        self.assertIsNotNone(section)
+        assert section is not None
+        admissions = section.group()
+        text = ' '.join(' '.join(Page(admissions).words).split())
+        self.assertIn('as soon as possible', text)
+        self.assertIn('updates and changes from the course team', text)
+        self.assertIn('Do not wait to finish Step 2 before submitting Step 1.', text)
+        self.assertIn('takes more time and can be completed after Step 1', text)
+        self.assertIn('by the deadline for your chosen application wave', text)
+        self.assertIn('Both application forms (Steps 1 and 2) must be completed for review.', text)
+        self.assertEqual(Page(admissions).hrefs, [FORM, STEP_2_FORM])
+
     def test_spring_course_team_matches_fall_and_format_is_described(self):
         source = (ROOT / 'spring27.html').read_text()
         self.assertIn('Course format:', source)
